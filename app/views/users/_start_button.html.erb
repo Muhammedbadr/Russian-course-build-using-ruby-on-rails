@@ -1,0 +1,34 @@
+<div x-data="{ open: false }">
+  <button
+    @click="open = true"
+    class="px-4 cursor-pointer py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700"
+  >
+    Start
+  </button>
+
+  <!-- Modal -->
+  <template x-teleport="body">
+    <div
+      x-show="open"
+      x-transition.opacity
+      x-cloak
+      class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+    >
+      <div
+        class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative"
+        @click.outside="open = false"
+      >
+        <button
+          @click="open = false"
+          class="absolute cursor-pointer top-3 right-3 text-gray-600 hover:text-gray-900 text-xl font-bold"
+        >
+          &times;
+        </button>
+
+        <%= render 'users/devise_forms',
+          resource: User.new,
+          resource_name: :user %>
+      </div>
+    </div>
+  </template>
+</div>

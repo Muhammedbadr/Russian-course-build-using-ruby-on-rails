@@ -1,0 +1,103 @@
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-gray-200">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- LEFT: Logo + Navigation -->
+      <div class="flex items-center gap-10">
+
+        <!-- Logo -->
+        <%= link_to root_path,
+          class: "flex items-center gap-1 text-xl sm:text-2xl font-black tracking-tight hover:opacity-90 transition" do %>
+          <span class="text-blue-700">Russian</span>
+          <span class="text-red-600">Course</span>
+        <% end %>
+
+        <!-- Navigation -->
+        <div class="hidden md:flex items-center gap-6">
+          <%= link_to "Lessons", posts_path,
+            class: "text-gray-700 font-medium hover:text-blue-600 transition" %>
+
+          <% unless user_signed_in? %>
+            <%= link_to "Pricing", pricing_path,
+              class: "text-gray-700 font-medium hover:text-blue-600 transition" %>
+          <% end %>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Search + User/Auth -->
+      <div class="flex items-center gap-4">
+
+        <!-- Search -->
+        <div class="hidden lg:block relative w-64">
+          <%= form_with url: posts_path, method: :get, local: true, class: "w-full" do |f| %>
+            <%= f.text_field :query,
+              value: params[:query],
+              placeholder: "Search lessons...",
+              autocomplete: "off",
+              class: "w-full py-2 pl-4 pr-10 text-sm rounded-full border border-gray-300
+                      focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+
+            <svg class="absolute right-3 top-2.5 h-5 w-5 text-gray-400 pointer-events-none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke="currentColor">
+              <path stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
+            </svg>
+          <% end %>
+        </div>
+
+        <!-- User / Auth -->
+        <div x-data="{ open: false }" class="relative">
+          <% if user_signed_in? %>
+
+            <!-- Avatar -->
+            <button @click="open = !open" class="focus:outline-none">
+              <%= image_tag(
+                current_user.avatar_url.presence || asset_path("user.png"),
+                alt: "Profile",
+                class: "w-10 h-10 rounded-full object-cover border border-gray-300
+                        hover:ring-2 hover:ring-blue-500 transition cursor-pointer"
+              ) %>
+            </button>
+
+            <!-- Dropdown -->
+            <div x-show="open"
+                 @click.outside="open = false"
+                 x-transition
+                 class="absolute right-0 mt-3 w-48 bg-white rounded-xl shadow-lg
+                        border border-gray-100 overflow-hidden">
+
+              <div class="px-4 py-3 border-b">
+                <p class="text-sm font-semibold text-gray-800 truncate">
+                  <%= current_user.name || "User" %>
+                </p>
+                <p class="text-xs text-gray-500 truncate">
+                  <%= current_user.email %>
+                </p>
+              </div>
+
+              <%= link_to "Profile", profile_path,
+                class: "block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" %>
+
+              <%= button_to "Sign out",
+                destroy_user_session_path,
+                method: :delete,
+                data: { turbo: false },
+                class: "w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
+            </div>
+
+          <% else %>
+            <%= render partial:"users/start_button" %>
+          <% end %>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+</header>
