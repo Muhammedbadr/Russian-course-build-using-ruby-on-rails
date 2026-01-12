@@ -1,46 +1,85 @@
-<%= form_with(model: post) do |form| %>
-  <% if post.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-xl rounded-2xl p-8">
+  <h1 class="text-2xl font-bold text-gray-800 mb-6">
+    <%= post.persisted? ? "Edit Post" : "New Post" %>
+  </h1>
 
-      <ul>
-        <% post.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+  <%= form_with(model: post, class: "space-y-6") do |form| %>
+
+    <% if post.errors.any? %>
+      <div class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-lg">
+        <h2 class="font-semibold mb-2">
+          <%= pluralize(post.errors.count, "error") %> prevented saving:
+        </h2>
+        <ul class="list-disc list-inside text-sm">
+          <% post.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Title -->
+    <div>
+      <%= form.label :title, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :title,
+            class: "w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
     </div>
+
+    <!-- Categories -->
+    <div>
+      <%= form.label :category_ids, "Categories",
+            class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.collection_select :category_ids,
+            Category.all,
+            :id,
+            :name,
+            {},
+            {
+              multiple: true,
+              class: "w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 h-40"
+            } %>
+      <p class="text-xs text-gray-500 mt-1">Hold Ctrl / Cmd to select multiple</p>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <%= form.label :description, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.rich_text_area :description, rows: 4,
+            class: "w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <!-- Thumbnail -->
+    <div>
+      <%= form.label :thumbnail, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :thumbnail,
+            placeholder: "https://example.com/image.jpg",
+            class: "w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <!-- Video URL -->
+    <div>
+      <%= form.label :video_url, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= form.text_field :video_url,
+            placeholder: "https://youtube.com/...",
+            class: "w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+    </div>
+
+    <!-- Pro -->
+    <div class="flex items-center gap-3">
+      <%= form.check_box :pro,
+            class: "h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500" %>
+      <%= form.label :pro, "Pro Content",
+            class: "text-sm font-medium text-gray-700" %>
+    </div>
+
+    <!-- Submit -->
+    <!-- Submit -->
+    <div class="pt-4">
+      <%= form.submit(
+            class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200"
+      ) %>
+    </div>
+
+
   <% end %>
-
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
-  </div>
-
-  <div class="field">
-    <%= form.label :category_ids , "Categoryes"  %>
-    <%= form.collection_select :category_ids, Category.all , id:, :name , {} , multiple: true %>
-  </div>
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.text_area :description %>
-  </div>
-
-  <div>
-    <%= form.label :thumbnail, style: "display: block" %>
-    <%= form.text_field :thumbnail %>
-  </div>
-
-  <div>
-    <%= form.label :video_url, style: "display: block" %>
-    <%= form.text_field :video_url %>
-  </div>
-
-  <div>
-    <%= form.label :pro, style: "display: block" %>
-    <%= form.check_box :pro %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
-<% end %>
+</div>

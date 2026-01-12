@@ -5,3 +5,22 @@
 <div class="grid grid-cols-1  ms:grid-cols-2 lg:grid-cols-4 gap-8 mt-8  ">
     <%= render partial: "posts/post_list" , locals: {posts: @posts} %>
 </div>
+
+
+<%= form_with url: posts_path, method: :get, local: true do %>
+  <div>
+    <label>
+      <%= radio_button_tag :category_id, nil, params[:category_id].blank? %>
+      All
+    </label>
+
+    <% @categories.each do |category| %>
+      <label>
+        <%= radio_button_tag :category_id, category.id, params[:category_id].to_i == category.id %>
+        <%= category.name %>
+      </label>
+    <% end %>
+
+    <%= submit_tag "Filter" %>
+  </div>
+<% end %>
