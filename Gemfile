@@ -65,4 +65,4 @@ gem 'omniauth-github'
 gem 'omniauth'
 gem 'omniauth-rails_csrf_protection', '~> 1.0'
 
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
